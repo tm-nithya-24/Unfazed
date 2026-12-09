@@ -10,7 +10,7 @@ const startServer = async () => {
     // Connect to MongoDB before starting the server.
     await connectDB();
 
-    const server = app.listen(PORT, () => {
+    const server = app.listen(PORT,"0.0.0.0", () => {
       console.log("---------------------------------------");
       console.log("       UNFAZED BACKEND SERVER");
       console.log("---------------------------------------");
