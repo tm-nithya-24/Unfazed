@@ -1,0 +1,705 @@
+/* =====================================
+   CLIENT DASHBOARD LAYOUT
+===================================== */
+
+.client-dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+  font-family: var(--body-font);
+  color: var(--text);
+}
+
+.client-sidebar {
+  width: 265px;
+  min-width: 265px;
+  background: var(--primary-dark);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 27px 20px 20px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.client-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 42px;
+}
+
+.client-brand-icon {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-brand-dot {
+  color: var(--peach);
+}
+
+.client-close-menu {
+  display: none;
+}
+
+.client-sidebar-welcome {
+  padding: 0 8px 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.client-sidebar-eyebrow,
+.client-nav-heading {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: #B8C9BD;
+}
+
+.client-sidebar-welcome h3 {
+  font-family: var(--heading-font);
+  font-size: 23px;
+  font-weight: 500;
+  margin: 12px 0 7px;
+  color: white;
+}
+
+.client-sidebar-welcome p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #B8C9BD;
+  margin: 0;
+}
+
+.client-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 28px;
+}
+
+.client-nav-heading {
+  padding: 0 11px;
+  margin-bottom: 10px;
+}
+
+.client-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 12px;
+  border-radius: 9px;
+  color: #D0DDD3;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.client-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.client-nav-link.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+}
+
+.client-sidebar-bottom {
+  margin-top: auto;
+}
+
+.client-sidebar-support {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 17px;
+}
+
+.client-support-icon {
+  color: var(--peach);
+  margin-bottom: 10px;
+}
+
+.client-sidebar-support h4 {
+  color: white;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.client-sidebar-support p {
+  font-size: 11px;
+  color: #B8C9BD;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.client-logout-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #D0DDD3;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.client-logout-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* =====================================
+   MAIN AREA
+===================================== */
+
+.client-main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 265px;
+}
+
+.client-topbar {
+  height: 83px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 42px;
+}
+
+.client-topbar-left span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.client-topbar-left h2 {
+  font-size: 17px;
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.client-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.client-user-details {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  gap: 4px;
+}
+
+.client-user-details strong {
+  font-size: 12px;
+}
+
+.client-user-details span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.client-avatar {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.client-menu-button {
+  display: none;
+}
+
+.client-content {
+  padding: 35px 42px 45px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.client-sidebar-overlay {
+  display: none;
+}
+
+/* =====================================
+   WELCOME CARD
+===================================== */
+
+.client-welcome-card {
+  background: var(--primary);
+  color: white;
+  min-height: 240px;
+  border-radius: 17px;
+  padding: 38px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.client-welcome-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.client-welcome-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #D2E0D4;
+}
+
+.client-welcome-card h1 {
+  font-family: var(--heading-font);
+  font-size: clamp(29px, 4vw, 40px);
+  font-weight: 500;
+  margin: 15px 0 12px;
+  line-height: 1.2;
+}
+
+.client-welcome-card p {
+  max-width: 580px;
+  color: #E0E9E1;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.client-welcome-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 21px;
+  font-size: 11px;
+  color: #F1D9C2;
+}
+
+.client-welcome-decoration {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30px;
+  flex-shrink: 0;
+}
+
+.client-decoration-circle {
+  width: 135px;
+  height: 135px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--peach);
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.client-section-heading {
+  margin: 36px 0 20px;
+}
+
+.client-section-eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.client-section-heading h2 {
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+
+.client-section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* =====================================
+   OVERVIEW CARDS
+===================================== */
+
+.client-overview-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.client-next-session-card,
+.client-journey-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  min-height: 245px;
+  position: relative;
+  overflow: hidden;
+}
+
+.client-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.client-card-icon {
+  width: 43px;
+  height: 43px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-status-badge {
+  background: #F4F5F0;
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.client-next-session-card h3,
+.client-journey-card h3 {
+  font-family: var(--heading-font);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 18px 0 9px;
+}
+
+.client-next-session-card > p,
+.client-journey-card > p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.client-empty-session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--background);
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 17px;
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.client-session-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 13px;
+}
+
+.client-journey-card {
+  background: #F0F2E9;
+  border-color: transparent;
+}
+
+.journey-icon {
+  background: white;
+}
+
+.client-journey-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin-top: 17px;
+}
+
+.client-journey-card h3 {
+  max-width: 280px;
+  color: var(--primary-dark);
+}
+
+.client-journey-card > p {
+  max-width: 340px;
+  color: #66756A;
+}
+
+.client-journey-decoration {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  color: #B2BEA8;
+}
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.client-quick-section {
+  margin-top: 5px;
+}
+
+.client-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.client-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 19px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  transition: 0.2s ease;
+}
+
+.client-quick-card:hover {
+  transform: translateY(-3px);
+  border-color: #B8C9BD;
+  box-shadow: 0 8px 22px rgba(32, 79, 64, 0.07);
+}
+
+.client-quick-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-quick-text {
+  flex: 1;
+}
+
+.client-quick-text h3 {
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.client-quick-text p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.client-quick-arrow {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+/* =====================================
+   BOTTOM MESSAGE
+===================================== */
+
+.client-bottom-message {
+  margin-top: 25px;
+  background: #F5EDE4;
+  border: 1px solid #EFE2D5;
+  border-radius: 12px;
+  padding: 19px 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.client-bottom-icon {
+  width: 42px;
+  height: 42px;
+  background: white;
+  color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.client-bottom-message h3 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.client-bottom-message p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+  .client-content {
+    padding: 30px 25px;
+  }
+
+  .client-topbar {
+    padding: 0 25px;
+  }
+
+  .client-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .client-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    width: 275px;
+  }
+
+  .client-sidebar.client-sidebar-open {
+    transform: translateX(0);
+  }
+
+  .client-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 90;
+  }
+
+  .client-close-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+  }
+
+  .client-main {
+    margin-left: 0;
+  }
+
+  .client-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    color: var(--primary);
+    cursor: pointer;
+    margin-right: 15px;
+  }
+
+  .client-topbar {
+    justify-content: flex-start;
+    padding: 0 20px;
+  }
+
+  .client-topbar-user {
+    margin-left: auto;
+  }
+
+  .client-user-details {
+    display: none;
+  }
+
+  .client-content {
+    padding: 25px 20px;
+  }
+
+  .client-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .client-welcome-decoration {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .client-topbar {
+    height: 72px;
+  }
+
+  .client-topbar-left h2 {
+    font-size: 14px;
+  }
+
+  .client-welcome-card {
+    padding: 28px 22px;
+    min-height: auto;
+  }
+
+  .client-welcome-card h1 {
+    font-size: 29px;
+  }
+
+  .client-welcome-card p {
+    font-size: 12px;
+  }
+
+  .client-section-heading h2 {
+    font-size: 22px;
+  }
+
+  .client-next-session-card,
+  .client-journey-card {
+    padding: 20px;
+  }
+
+  .client-bottom-message {
+    align-items: flex-start;
+    padding: 16px;
+  }
+}

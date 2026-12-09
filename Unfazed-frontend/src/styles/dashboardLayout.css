@@ -1,0 +1,602 @@
+/* =========================================
+   UNFAZED - THERAPIST DASHBOARD LAYOUT
+========================================= */
+
+.therapist-app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body-font);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 260px;
+  height: 100vh;
+  padding: 26px 18px 18px;
+
+  background: var(--primary-dark);
+  color: #ffffff;
+
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+/* Brand */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 0 8px;
+  margin-bottom: 32px;
+}
+
+.sidebar-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  border-radius: 12px;
+  background: rgba(255,255,255,0.13);
+  color: #dce9d9;
+}
+
+.sidebar-brand > span {
+  font-family: var(--heading-font);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+}
+
+.brand-dot {
+  color: #d4b18c;
+}
+
+.sidebar-close {
+  display: none;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Workspace */
+
+.sidebar-workspace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 12px;
+  margin-bottom: 30px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.07);
+}
+
+.workspace-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 10px;
+  background: #e9eee2;
+  color: var(--primary-dark);
+
+  font-weight: 700;
+}
+
+.sidebar-workspace div,
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-workspace strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sidebar-workspace div span {
+  margin-top: 3px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.62);
+}
+
+/* Navigation */
+
+.sidebar-navigation {
+  flex: 1;
+}
+
+.sidebar-group {
+  margin-bottom: 28px;
+}
+
+.sidebar-group-label {
+  padding: 0 12px;
+  margin-bottom: 12px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: rgba(255,255,255,0.48);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-height: 44px;
+  padding: 0 13px;
+  margin-bottom: 5px;
+
+  border-radius: 10px;
+
+  color: rgba(255,255,255,0.73);
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+  background: rgba(255,255,255,0.09);
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: #e9eee2;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.sidebar-link.active svg {
+  color: var(--primary);
+}
+
+/* Sidebar bottom */
+
+.sidebar-bottom {
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.13);
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 16px 4px 2px;
+  margin-top: 12px;
+
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #e9d8c5;
+  color: var(--primary-dark);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.profile-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.profile-info span {
+  margin-top: 4px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: rgba(255,255,255,0.65);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255,255,255,0.12);
+  color: #ffffff;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.therapist-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin-left: 260px;
+  background: var(--background);
+}
+
+.therapist-content {
+  width: 100%;
+  max-width: 1800px;
+
+  margin: 0 auto;
+  padding: 32px 38px 50px;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 82px;
+  padding: 14px 38px;
+
+  background: rgba(255,255,255,0.96);
+  border-bottom: 1px solid var(--border);
+
+  backdrop-filter: blur(12px);
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.topbar-left {
+  gap: 15px;
+}
+
+.topbar-breadcrumb {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.topbar-left h2 {
+  margin: 0;
+
+  color: var(--primary-dark);
+  font-family: var(--heading-font);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.topbar-menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--primary);
+
+  cursor: pointer;
+}
+
+/* Topbar right */
+
+.topbar-right {
+  gap: 19px;
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  width: 255px;
+  height: 40px;
+  padding: 0 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  background: var(--background);
+  color: var(--muted);
+
+  transition: border-color 0.2s ease;
+}
+
+.topbar-search:focus-within {
+  border-color: var(--primary);
+}
+
+.topbar-search input {
+  flex: 1;
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--text);
+
+  font-family: var(--body-font);
+  font-size: 11px;
+}
+
+.topbar-search input::placeholder {
+  color: #9aa49d;
+}
+
+.topbar-search kbd {
+  padding: 3px 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 4px;
+
+  background: #ffffff;
+  color: var(--muted);
+
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.notification-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: var(--primary);
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.notification-button:hover {
+  background: var(--primary-light);
+}
+
+.notification-indicator {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  width: 7px;
+  height: 7px;
+
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  background: #d58c65;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.topbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .therapist-content {
+    padding: 28px 25px 40px;
+  }
+
+  .app-topbar {
+    padding: 14px 25px;
+  }
+
+  .topbar-search {
+    width: 210px;
+  }
+}
+
+@media (max-width: 850px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .app-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .therapist-main {
+    margin-left: 0;
+  }
+
+  .topbar-menu-button {
+    display: flex;
+  }
+
+  .sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    border: none;
+    background: rgba(20,35,28,0.48);
+  }
+
+  .therapist-content {
+    padding: 25px 22px 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-topbar {
+    min-height: 72px;
+    padding: 12px 16px;
+  }
+
+  .topbar-left {
+    gap: 10px;
+  }
+
+  .topbar-left h2 {
+    font-size: 19px;
+  }
+
+  .topbar-breadcrumb {
+    font-size: 10px;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .topbar-user > span,
+  .topbar-user > svg {
+    display: none;
+  }
+
+  .notification-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .therapist-content {
+    padding: 22px 15px 35px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-sidebar {
+    width: min(280px, 85vw);
+  }
+
+  .topbar-left h2 {
+    font-size: 17px;
+  }
+}
